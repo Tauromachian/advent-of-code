@@ -26,17 +26,18 @@ const leastRepeatedPairs: [Pair, Pair, Pair] = [
   { key: "", value: Infinity },
 ];
 
-function compareAllAndReplace(pair: Pair) {
+function getIdxOfOneLower(value: number): number | undefined {
   for (let i = 0; i < leastRepeatedPairs.length; i++) {
-    if (leastRepeatedPairs[i].value > pair.value) {
-      leastRepeatedPairs[i] = pair;
-      return;
-    }
+    if (leastRepeatedPairs[i].value > value) return i;
   }
 }
 
 for (const [key, value] of idMap) {
-  compareAllAndReplace({ key, value });
+  const idx = getIdxOfOneLower(value);
+
+  if (idx === undefined) continue;
+
+  leastRepeatedPairs[idx] = { key, value };
 }
 
 function multiplyIDs(pairs: Pair[]) {
