@@ -20,3 +20,5 @@ for (const letter of program) {
 
   position = idxOfNext;
 }
+
+console.log(acumDistance);
